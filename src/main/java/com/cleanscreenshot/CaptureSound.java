@@ -29,12 +29,18 @@ public enum CaptureSound
 	}
 
 	/**
-	 * Capture sound loudness: a percentage of the player's in-game sound effect volume
-	 * (client scale 0-127), so muting or lowering game sounds also affects this sound.
+	 * Capture sound loudness on the client's 0-127 scale: the in-game sound effect volume
+	 * (0-127), times the master volume (0-100), times the plugin's own percentage (0-100).
+	 * Muting either game volume mutes this sound.
 	 */
-	static int scaledVolume(int gameVolume, int percent)
+	static int scaledVolume(int effectsVolume, int masterPercent, int percent)
 	{
-		int clamped = Math.max(0, Math.min(100, percent));
-		return Math.round(Math.max(0, gameVolume) * clamped / 100f);
+		float effects = Math.max(0, Math.min(127, effectsVolume));
+		return Math.round(effects * clamp(masterPercent) / 100f * clamp(percent) / 100f);
+	}
+
+	private static int clamp(int percent)
+	{
+		return Math.max(0, Math.min(100, percent));
 	}
 }

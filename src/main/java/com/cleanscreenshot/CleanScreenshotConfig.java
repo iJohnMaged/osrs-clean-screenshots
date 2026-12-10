@@ -82,7 +82,7 @@ public interface CleanScreenshotConfig extends Config
 	@ConfigItem(
 		keyName = "captureSoundVolume",
 		name = "Sound volume",
-		description = "Loudness of the capture sound as a percentage of your in-game sound effect volume. Muting game sound effects also mutes this sound.",
+		description = "Loudness of the capture sound as a percentage of your in-game volume. Muting the game's master or sound effect volume also mutes this sound.",
 		position = 5
 	)
 	default int captureSoundVolume()

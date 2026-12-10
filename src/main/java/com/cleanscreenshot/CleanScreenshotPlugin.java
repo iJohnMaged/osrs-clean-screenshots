@@ -16,6 +16,7 @@ import net.runelite.api.ChatMessageType;
 import net.runelite.api.Client;
 import net.runelite.api.GameState;
 import net.runelite.api.events.BeforeRender;
+import net.runelite.api.gameval.VarPlayerID;
 import net.runelite.client.callback.RenderCallbackManager;
 import net.runelite.client.chat.ChatMessageManager;
 import net.runelite.client.chat.QueuedMessage;
@@ -186,8 +187,11 @@ public class CleanScreenshotPlugin extends Plugin
 			flashOverlay.flash();
 		}
 		CaptureSound sound = config.captureSound();
-		// Follows the game's sound effect volume: silent when game sounds are muted
-		int volume = CaptureSound.scaledVolume(client.getPreferences().getSoundEffectVolume(), config.captureSoundVolume());
+		// Follows the game's master and sound effect volumes: silent when either is muted.
+		// playSoundEffect with an explicit volume bypasses the master volume, so apply it here.
+		int master = client.getVarpValue(VarPlayerID.OPTION_MASTER_VOLUME); // 0-100, 0 when muted
+		int effects = client.getPreferences().getSoundEffectVolume();
+		int volume = CaptureSound.scaledVolume(effects, master, config.captureSoundVolume());
 		if (sound != CaptureSound.NONE && volume > 0)
 		{
 			client.playSoundEffect(sound.getSoundId(), volume);

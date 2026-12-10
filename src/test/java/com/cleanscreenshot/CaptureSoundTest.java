@@ -7,24 +7,26 @@ import org.junit.Test;
 public class CaptureSoundTest
 {
 	@Test
-	public void volumeIsAShareOfTheGameVolume()
+	public void volumeIsAShareOfTheGameVolumes()
 	{
-		assertEquals(127, CaptureSound.scaledVolume(127, 100));
-		assertEquals(64, CaptureSound.scaledVolume(127, 50));
-		assertEquals(32, CaptureSound.scaledVolume(64, 50));
+		assertEquals(127, CaptureSound.scaledVolume(127, 100, 100));
+		assertEquals(64, CaptureSound.scaledVolume(127, 100, 50));
+		assertEquals(32, CaptureSound.scaledVolume(127, 50, 50));
+		assertEquals(32, CaptureSound.scaledVolume(64, 100, 50));
 	}
 
 	@Test
-	public void mutedGameMeansSilent()
+	public void mutedMasterOrEffectsMeansSilent()
 	{
-		assertEquals(0, CaptureSound.scaledVolume(0, 100));
+		assertEquals(0, CaptureSound.scaledVolume(127, 0, 100));
+		assertEquals(0, CaptureSound.scaledVolume(0, 100, 100));
 	}
 
 	@Test
-	public void percentIsClamped()
+	public void inputsAreClamped()
 	{
-		assertEquals(0, CaptureSound.scaledVolume(127, -10));
-		assertEquals(127, CaptureSound.scaledVolume(127, 250));
+		assertEquals(0, CaptureSound.scaledVolume(127, 100, -10));
+		assertEquals(127, CaptureSound.scaledVolume(500, 250, 250));
 	}
 
 	@Test
