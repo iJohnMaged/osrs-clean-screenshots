@@ -25,7 +25,7 @@ public interface CleanScreenshotConfig extends Config
 	@ConfigItem(
 		keyName = "hotkey",
 		name = "Hotkey",
-		description = "Key combination that takes a clean screenshot. Default: Ctrl+F9. Click the box, then press the keys you want.",
+		description = "Key combination that takes a photo without the interface. Default: Ctrl+F9. Click the box, then press the keys you want.",
 		position = 0
 	)
 	default Keybind hotkey()

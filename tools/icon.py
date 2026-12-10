@@ -1,4 +1,4 @@
-"""Clean Screenshots icon: an OSRS-style item sprite of a wooden box camera.
+"""Photo Mode icon: an OSRS-style item sprite of a wooden box camera.
 
 Native 48x48, hard pixels (no anti-aliasing), finished like OSRS item icons:
 1px black outline plus a dark drop shadow. Usage: python icon.py out.png preview.png

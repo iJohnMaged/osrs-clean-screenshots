@@ -1,4 +1,4 @@
-# Clean Screenshots
+# Photo Mode
 
 Press a hotkey (default **Ctrl+F9**) to save a screenshot of the game world without the
 interface to RuneLite's screenshot folder. Works with the CPU renderer, GPU and 117 HD.

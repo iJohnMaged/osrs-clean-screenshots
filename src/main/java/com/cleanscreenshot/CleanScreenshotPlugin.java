@@ -34,13 +34,13 @@ import net.runelite.client.util.ImageUtil;
 
 @Slf4j
 @PluginDescriptor(
-	name = "Clean Screenshots",
+	name = "Photo Mode",
 	description = "Hotkey screenshot of the game world without the interface",
-	tags = {"screenshot", "clean", "hide", "ui", "photo"}
+	tags = {"screenshot", "photo", "clean", "hide", "ui"}
 )
 public class CleanScreenshotPlugin extends Plugin
 {
-	private static final String FILE_NAME = "Clean";
+	private static final String FILE_NAME = "Photo";
 
 	@Inject
 	private Client client;
@@ -219,7 +219,7 @@ public class CleanScreenshotPlugin extends Plugin
 		}
 		chatMessageManager.queue(QueuedMessage.builder()
 			.type(ChatMessageType.GAMEMESSAGE)
-			.runeLiteFormattedMessage("Clean screenshot saved to " + event.getPath())
+			.runeLiteFormattedMessage("Photo saved to " + event.getPath())
 			.build());
 	}
 
