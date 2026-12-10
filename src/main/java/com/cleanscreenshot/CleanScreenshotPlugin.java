@@ -186,7 +186,8 @@ public class CleanScreenshotPlugin extends Plugin
 			flashOverlay.flash();
 		}
 		CaptureSound sound = config.captureSound();
-		int volume = CaptureSound.clientVolume(config.captureSoundVolume());
+		// Follows the game's sound effect volume: silent when game sounds are muted
+		int volume = CaptureSound.scaledVolume(client.getPreferences().getSoundEffectVolume(), config.captureSoundVolume());
 		if (sound != CaptureSound.NONE && volume > 0)
 		{
 			client.playSoundEffect(sound.getSoundId(), volume);

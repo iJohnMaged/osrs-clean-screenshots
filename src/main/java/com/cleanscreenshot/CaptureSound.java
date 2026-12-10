@@ -28,10 +28,13 @@ public enum CaptureSound
 		return label;
 	}
 
-	/** Config volume 0-100 to the client's 0-127 sound effect scale. */
-	static int clientVolume(int percent)
+	/**
+	 * Capture sound loudness: a percentage of the player's in-game sound effect volume
+	 * (client scale 0-127), so muting or lowering game sounds also affects this sound.
+	 */
+	static int scaledVolume(int gameVolume, int percent)
 	{
 		int clamped = Math.max(0, Math.min(100, percent));
-		return Math.round(clamped * 127 / 100f);
+		return Math.round(Math.max(0, gameVolume) * clamped / 100f);
 	}
 }

@@ -8,7 +8,8 @@ interface to RuneLite's screenshot folder. Works with the CPU renderer, GPU and 
 - **Keep UI** – include the interface (the hide options still apply).
 - **Chat message** – print the saved file path in the chatbox.
 - **Camera flash** – a short white flash after each shot. Never appears in the image.
-- **Capture sound** – Click, Light flash, Crystal chime or Snap, with its own volume.
+- **Capture sound** – Click, Light flash, Crystal chime or Snap. Its volume is a share of your
+  in-game sound effect volume, so muting game sounds mutes it too.
 - **Hide during capture** – other players, own player, NPCs, projectiles, ground items,
   animated scenery (fires, torches, flags...) and spell/effect graphics. These are hidden
   for the single captured frame only.
