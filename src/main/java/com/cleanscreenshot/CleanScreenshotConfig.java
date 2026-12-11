@@ -22,6 +22,13 @@ public interface CleanScreenshotConfig extends Config
 	)
 	String hideSection = "hide";
 
+	@ConfigSection(
+		name = "Photo style",
+		description = "Filters and a Polaroid frame for saved photos. Only the saved file changes; the game looks the same.",
+		position = 20
+	)
+	String styleSection = "style";
+
 	@ConfigItem(
 		keyName = "hotkey",
 		name = "Hotkey",
@@ -88,6 +95,17 @@ public interface CleanScreenshotConfig extends Config
 	default int captureSoundVolume()
 	{
 		return 75;
+	}
+
+	@ConfigItem(
+		keyName = "previewCard",
+		name = "Preview card",
+		description = "After each photo, show a small copy of it in the top-left corner for a few seconds. It is never in the saved photo.",
+		position = 6
+	)
+	default boolean previewCard()
+	{
+		return true;
 	}
 
 	@ConfigItem(
@@ -170,6 +188,104 @@ public interface CleanScreenshotConfig extends Config
 		position = 15
 	)
 	default boolean hideGroundItems()
+	{
+		return false;
+	}
+
+	@ConfigItem(
+		keyName = "filter",
+		name = "Filter",
+		description = "Colour filter for saved photos: Sepia (warm brown), Black & white, Vintage (faded, warm, with film grain) or Vivid (richer colours).",
+		section = styleSection,
+		position = 21
+	)
+	default PhotoFilter filter()
+	{
+		return PhotoFilter.NONE;
+	}
+
+	@Range(max = 100)
+	@Units(Units.PERCENT)
+	@ConfigItem(
+		keyName = "filterStrength",
+		name = "Filter strength",
+		description = "How strongly the filter is applied, from 0 (no change) to 100%.",
+		section = styleSection,
+		position = 22
+	)
+	default int filterStrength()
+	{
+		return 100;
+	}
+
+	@ConfigItem(
+		keyName = "vignette",
+		name = "Vignette",
+		description = "Gently darken the edges and corners of the photo.",
+		section = styleSection,
+		position = 23
+	)
+	default boolean vignette()
+	{
+		return false;
+	}
+
+	@ConfigItem(
+		keyName = "polaroid",
+		name = "Polaroid frame",
+		description = "Save the photo as an instant print: a white paper border, wider at the bottom, with an optional caption.",
+		section = styleSection,
+		position = 24
+	)
+	default boolean polaroid()
+	{
+		return false;
+	}
+
+	@ConfigItem(
+		keyName = "polaroidShape",
+		name = "Polaroid shape",
+		description = "Square crops the middle of the picture, like a classic instant photo. Original keeps the whole picture.",
+		section = styleSection,
+		position = 25
+	)
+	default PhotoShape polaroidShape()
+	{
+		return PhotoShape.SQUARE;
+	}
+
+	@ConfigItem(
+		keyName = "caption",
+		name = "Caption",
+		description = "What to write under a Polaroid photo: the date, your own text, both, or nothing.",
+		section = styleSection,
+		position = 26
+	)
+	default CaptionMode caption()
+	{
+		return CaptionMode.DATE;
+	}
+
+	@ConfigItem(
+		keyName = "captionText",
+		name = "Caption text",
+		description = "Your own caption, used when Caption is Custom text or Text and date. Up to 60 characters.",
+		section = styleSection,
+		position = 27
+	)
+	default String captionText()
+	{
+		return "";
+	}
+
+	@ConfigItem(
+		keyName = "keepOriginal",
+		name = "Also save original",
+		description = "When a filter, vignette or frame is used, also save the unedited photo next to the styled one.",
+		section = styleSection,
+		position = 28
+	)
+	default boolean keepOriginal()
 	{
 		return false;
 	}

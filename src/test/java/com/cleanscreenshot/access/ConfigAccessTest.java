@@ -2,8 +2,11 @@ package com.cleanscreenshot.access;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import com.cleanscreenshot.CaptionMode;
 import com.cleanscreenshot.CaptureSound;
 import com.cleanscreenshot.CleanScreenshotConfig;
+import com.cleanscreenshot.PhotoFilter;
+import com.cleanscreenshot.PhotoShape;
 import org.junit.Test;
 
 /**
@@ -25,5 +28,13 @@ public class ConfigAccessTest
 		assertEquals(CaptureSound.SAFE_CLICK, sound);
 		assertEquals(75, config.captureSoundVolume());
 		assertFalse(config.keepUi());
+
+		PhotoFilter filter = config.filter();
+		PhotoShape shape = config.polaroidShape();
+		CaptionMode caption = config.caption();
+		assertEquals(PhotoFilter.NONE, filter);
+		assertEquals(PhotoShape.SQUARE, shape);
+		assertEquals(CaptionMode.DATE, caption);
+		assertFalse(config.polaroid());
 	}
 }

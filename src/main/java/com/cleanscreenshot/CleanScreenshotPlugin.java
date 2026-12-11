@@ -1,9 +1,11 @@
 package com.cleanscreenshot;
 
 import com.google.inject.Provides;
+import java.awt.Font;
 import java.awt.Image;
 import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
+import java.time.LocalDate;
 import java.util.Collections;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -27,6 +29,7 @@ import net.runelite.client.input.KeyManager;
 import net.runelite.client.plugins.Plugin;
 import net.runelite.client.plugins.PluginDescriptor;
 import net.runelite.client.ui.DrawManager;
+import net.runelite.client.ui.FontManager;
 import net.runelite.client.ui.overlay.OverlayManager;
 import net.runelite.client.util.HotkeyListener;
 import net.runelite.client.util.ImageCapture;
@@ -81,6 +84,9 @@ public class CleanScreenshotPlugin extends Plugin
 	@Inject
 	private FlashOverlay flashOverlay;
 
+	@Inject
+	private PreviewOverlay previewOverlay;
+
 	/** Set by the hotkey (AWT thread), consumed at the start of the next frame (client thread). */
 	private final AtomicBoolean requested = new AtomicBoolean();
 
@@ -106,6 +112,8 @@ public class CleanScreenshotPlugin extends Plugin
 		overlayManager.add(sceneCaptureOverlay);
 		overlayManager.add(uiClearOverlay);
 		overlayManager.add(flashOverlay);
+		overlayManager.add(previewOverlay);
+		previewOverlay.reset();
 		renderCallbackManager.register(entityFilter);
 		keyManager.registerKeyListener(hotkeyListener);
 	}
@@ -115,6 +123,7 @@ public class CleanScreenshotPlugin extends Plugin
 	{
 		keyManager.unregisterKeyListener(hotkeyListener);
 		renderCallbackManager.unregister(entityFilter);
+		overlayManager.remove(previewOverlay);
 		overlayManager.remove(flashOverlay);
 		overlayManager.remove(uiClearOverlay);
 		overlayManager.remove(sceneCaptureOverlay);
@@ -122,6 +131,7 @@ public class CleanScreenshotPlugin extends Plugin
 		mode = CaptureMode.NONE;
 		entityFilter.setActive(false);
 		flashOverlay.reset();
+		previewOverlay.reset();
 		pendingSaves.clear();
 	}
 
@@ -147,7 +157,8 @@ public class CleanScreenshotPlugin extends Plugin
 		mode = CaptureMode.NONE;
 		if (image != null)
 		{
-			save(image);
+			Shot shot = newShot();
+			executor.submit(() -> finish(image, shot));
 			afterCapture();
 		}
 	}
@@ -166,13 +177,14 @@ public class CleanScreenshotPlugin extends Plugin
 		}
 
 		final Rectangle region = crop;
+		Shot shot = newShot();
 		executor.submit(() ->
 		{
 			BufferedImage full = ImageUtil.bufferedImageFromImage(image);
 			BufferedImage out = region == null || region.isEmpty() || region.equals(new Rectangle(0, 0, full.getWidth(), full.getHeight()))
 				? full
 				: full.getSubimage(region.x, region.y, region.width, region.height);
-			save(out);
+			finish(out, shot);
 		});
 
 		// The frame is already captured: flash from the next frame on
@@ -198,16 +210,66 @@ public class CleanScreenshotPlugin extends Plugin
 		}
 	}
 
+	/** Settings for one shot, read on the client thread when it is taken. */
+	private static final class Shot
+	{
+		final PhotoStyle style;
+		final boolean keepOriginal;
+		/** 0 for no preview card. */
+		final int previewWidth;
+
+		Shot(PhotoStyle style, boolean keepOriginal, int previewWidth)
+		{
+			this.style = style;
+			this.keepOriginal = keepOriginal;
+			this.previewWidth = previewWidth;
+		}
+	}
+
+	private Shot newShot()
+	{
+		boolean polaroid = config.polaroid();
+		String caption = polaroid ? config.caption().text(LocalDate.now(), config.captionText()) : "";
+		Font font = caption.isEmpty() ? null : FontManager.getRunescapeFont();
+		PhotoStyle style = new PhotoStyle(config.filter(), config.filterStrength(), config.vignette(), polaroid,
+			config.polaroidShape(), caption, font, System.nanoTime());
+		int previewWidth = config.previewCard() ? PreviewOverlay.cardWidth(client.getCanvasWidth()) : 0;
+		return new Shot(style, config.keepOriginal(), previewWidth);
+	}
+
+	/** Executor: style, save and preview one captured photo. */
+	private void finish(BufferedImage raw, Shot shot)
+	{
+		BufferedImage photo = raw;
+		try
+		{
+			photo = PhotoDeveloper.develop(raw, shot.style);
+		}
+		catch (RuntimeException e)
+		{
+			log.warn("Couldn't style the photo, saving it unedited", e);
+		}
+
+		if (photo != raw && shot.keepOriginal)
+		{
+			imageCapture.saveScreenshot(raw, FILE_NAME + " original", null, false, false);
+		}
+		save(photo);
+
+		if (shot.previewWidth > 0)
+		{
+			int width = shot.style.isPolaroid() ? shot.previewWidth * 4 / 5 : shot.previewWidth;
+			previewOverlay.show(PreviewOverlay.thumbnail(photo, width), shot.style.isPolaroid());
+		}
+	}
+
+	/** Executor: saves to RuneLite's screenshot folder; the chat message follows from ScreenshotTaken. */
 	private void save(BufferedImage image)
 	{
 		pendingSaves.add(image);
-		// ImageCapture writes to RuneLite's screenshot folder; keep disk IO off the client thread
-		executor.submit(() ->
-		{
-			imageCapture.saveScreenshot(image, FILE_NAME, null, false, false);
-			// No ScreenshotTaken follows a failed or prevented save
-			pendingSaves.remove(image);
-		});
+		imageCapture.saveScreenshot(image, FILE_NAME, null, false, false);
+		// No ScreenshotTaken follows a failed or prevented save
+		pendingSaves.remove(image);
 	}
 
 	@Subscribe
