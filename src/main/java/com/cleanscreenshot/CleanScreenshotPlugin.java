@@ -259,7 +259,7 @@ public class CleanScreenshotPlugin extends Plugin
 		if (shot.previewWidth > 0)
 		{
 			int width = shot.style.isPolaroid() ? shot.previewWidth * 4 / 5 : shot.previewWidth;
-			previewOverlay.show(PreviewOverlay.thumbnail(photo, width), shot.style.isPolaroid());
+			previewOverlay.show(PreviewCard.of(photo, width, shot.style.isPolaroid()));
 		}
 	}
 
