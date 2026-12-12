@@ -7,11 +7,13 @@ import lombok.Value;
 @Value
 class PhotoStyle
 {
-	static final PhotoStyle PLAIN = new PhotoStyle(PhotoFilter.NONE, 100, false, false, PhotoShape.ORIGINAL, "", null, 0);
+	static final PhotoStyle PLAIN = new PhotoStyle(PhotoFilter.NONE, 100, false, 0, false, PhotoShape.ORIGINAL, "", null, 0);
 
 	PhotoFilter filter;
 	int strength;
 	boolean vignette;
+	/** Film grain amount, 0 (off) to 100. */
+	int grain;
 	boolean polaroid;
 	PhotoShape shape;
 	String caption;
@@ -21,6 +23,6 @@ class PhotoStyle
 	/** True when the photo is saved exactly as captured. */
 	boolean isPlain()
 	{
-		return (filter == PhotoFilter.NONE || strength <= 0) && !vignette && !polaroid;
+		return (filter == PhotoFilter.NONE || strength <= 0) && !vignette && grain <= 0 && !polaroid;
 	}
 }

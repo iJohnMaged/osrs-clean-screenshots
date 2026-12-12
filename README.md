@@ -13,7 +13,7 @@ interface to RuneLite's screenshot folder. Works with the CPU renderer, GPU and 
 - **Preview card** – a small copy of each photo slides into the top-left corner for a few
   seconds. Never in the photo itself.
 - **Photo style** – filters (Sepia, Black & white, Vintage, Vivid) with adjustable strength,
-  an optional vignette, and a **Polaroid frame**: a square or uncropped print with a paper
+  optional film grain (with an amount slider) and vignette, and a **Polaroid frame**: a square or uncropped print with a paper
   border and a caption (the date, your own text, or both). Optionally also save the unedited
   photo. Styling only changes the saved file, never the game view.
 - **Hide during capture** – other players, own player, NPCs, projectiles, ground items,

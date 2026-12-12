@@ -10,6 +10,8 @@ final class PhotoEffects
 {
 	/** Film grain of the Vintage filter, in colour levels either way. */
 	static final float VINTAGE_GRAIN = 9f;
+	/** Film grain at 100% amount, in colour levels either way. */
+	static final float FILM_GRAIN = 28f;
 	/** How dark the vignette makes the corners: 0 none, 1 black. */
 	static final float VIGNETTE_STRENGTH = 0.45f;
 

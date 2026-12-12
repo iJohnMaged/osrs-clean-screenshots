@@ -231,11 +231,37 @@ public interface CleanScreenshotConfig extends Config
 	}
 
 	@ConfigItem(
+		keyName = "filmGrain",
+		name = "Film grain",
+		description = "Add film grain (fine noise) to saved photos.",
+		section = styleSection,
+		position = 24
+	)
+	default boolean filmGrain()
+	{
+		return false;
+	}
+
+	@Range(max = 100)
+	@Units(Units.PERCENT)
+	@ConfigItem(
+		keyName = "grainAmount",
+		name = "Grain amount",
+		description = "How strong the film grain is, from 0 (none) to 100%.",
+		section = styleSection,
+		position = 25
+	)
+	default int grainAmount()
+	{
+		return 50;
+	}
+
+	@ConfigItem(
 		keyName = "polaroid",
 		name = "Polaroid frame",
 		description = "Save the photo as an instant print: a white paper border, wider at the bottom, with an optional caption.",
 		section = styleSection,
-		position = 24
+		position = 26
 	)
 	default boolean polaroid()
 	{
@@ -247,7 +273,7 @@ public interface CleanScreenshotConfig extends Config
 		name = "Polaroid shape",
 		description = "Square crops the middle of the picture, like a classic instant photo. Original keeps the whole picture.",
 		section = styleSection,
-		position = 25
+		position = 27
 	)
 	default PhotoShape polaroidShape()
 	{
@@ -259,7 +285,7 @@ public interface CleanScreenshotConfig extends Config
 		name = "Caption",
 		description = "What to write under a Polaroid photo: the date, your own text, both, or nothing.",
 		section = styleSection,
-		position = 26
+		position = 28
 	)
 	default CaptionMode caption()
 	{
@@ -271,7 +297,7 @@ public interface CleanScreenshotConfig extends Config
 		name = "Caption text",
 		description = "Your own caption, used when Caption is Custom text or Text and date. Up to 60 characters.",
 		section = styleSection,
-		position = 27
+		position = 29
 	)
 	default String captionText()
 	{
@@ -283,7 +309,7 @@ public interface CleanScreenshotConfig extends Config
 		name = "Also save original",
 		description = "When a filter, vignette or frame is used, also save the unedited photo next to the styled one.",
 		section = styleSection,
-		position = 28
+		position = 30
 	)
 	default boolean keepOriginal()
 	{

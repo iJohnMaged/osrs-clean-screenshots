@@ -27,11 +27,7 @@ final class PhotoDeveloper
 		int[] pixels = img.getRGB(0, 0, w, h, null, 0, w);
 
 		PhotoEffects.filter(pixels, style.getFilter(), style.getStrength());
-		if (style.getFilter() == PhotoFilter.VINTAGE)
-		{
-			float grain = PhotoEffects.VINTAGE_GRAIN * PhotoEffects.clampPercent(style.getStrength()) / 100f;
-			PhotoEffects.grain(pixels, grain, style.getGrainSeed());
-		}
+		PhotoEffects.grain(pixels, grainAmount(style), style.getGrainSeed());
 		if (style.isVignette())
 		{
 			PhotoEffects.vignette(pixels, w, h, PhotoEffects.VIGNETTE_STRENGTH);
@@ -39,5 +35,16 @@ final class PhotoDeveloper
 		img.setRGB(0, 0, w, h, pixels, 0, w);
 
 		return style.isPolaroid() ? PolaroidFrame.frame(img, style.getCaption(), style.getCaptionFont()) : img;
+	}
+
+	/** Grain in colour levels: the film grain option plus the Vintage filter's own grain. */
+	static float grainAmount(PhotoStyle style)
+	{
+		float amount = PhotoEffects.FILM_GRAIN * PhotoEffects.clampPercent(style.getGrain()) / 100f;
+		if (style.getFilter() == PhotoFilter.VINTAGE)
+		{
+			amount += PhotoEffects.VINTAGE_GRAIN * PhotoEffects.clampPercent(style.getStrength()) / 100f;
+		}
+		return amount;
 	}
 }

@@ -231,7 +231,8 @@ public class CleanScreenshotPlugin extends Plugin
 		boolean polaroid = config.polaroid();
 		String caption = polaroid ? config.caption().text(LocalDate.now(), config.captionText()) : "";
 		Font font = caption.isEmpty() ? null : FontManager.getRunescapeFont();
-		PhotoStyle style = new PhotoStyle(config.filter(), config.filterStrength(), config.vignette(), polaroid,
+		PhotoStyle style = new PhotoStyle(config.filter(), config.filterStrength(), config.vignette(),
+			config.filmGrain() ? config.grainAmount() : 0, polaroid,
 			config.polaroidShape(), caption, font, System.nanoTime());
 		int previewWidth = config.previewCard() ? PreviewOverlay.cardWidth(client.getCanvasWidth()) : 0;
 		return new Shot(style, config.keepOriginal(), previewWidth);
