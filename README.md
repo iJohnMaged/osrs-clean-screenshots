@@ -1,7 +1,19 @@
 # Photo Mode
 
 Press a hotkey (default **Ctrl+F9**) to save a screenshot of the game world without the
-interface to RuneLite's screenshot folder. Works with the CPU renderer, GPU and 117 HD.
+interface to RuneLite's screenshot folder. Optionally hide players, NPCs and effects, and
+style the photo with filters, film grain, a vignette or a Polaroid frame. Works with the
+CPU renderer, GPU and 117 HD.
+
+## New in 1.0.1
+
+- **Filters** – Sepia, Black & white, Vintage and Vivid, with a strength slider.
+- **Film grain** – fine film-style noise, with an amount slider.
+- **Vignette** – gently darkens the edges and corners.
+- **Polaroid frame** – square or uncropped print with a paper border and a caption
+  (the date, your own text, or both).
+- **Preview card** – a small copy of each photo slides into the corner after the shot.
+- **Also save original** – keep the unedited photo next to the styled one.
 
 ## Options
 
@@ -12,10 +24,14 @@ interface to RuneLite's screenshot folder. Works with the CPU renderer, GPU and 
   in-game master and sound effect volume, so muting either mutes it too.
 - **Preview card** – a small copy of each photo slides into the top-left corner for a few
   seconds. Never in the photo itself.
-- **Photo style** – filters (Sepia, Black & white, Vintage, Vivid) with adjustable strength,
-  optional film grain (with an amount slider) and vignette, and a **Polaroid frame**: a square or uncropped print with a paper
-  border and a caption (the date, your own text, or both). Optionally also save the unedited
-  photo. Styling only changes the saved file, never the game view.
+- **Photo style** (changes the saved file only, never the game view):
+  - **Filter** – None, Sepia, Black & white, Vintage (faded and warm, with its own grain)
+    or Vivid. **Filter strength** blends it with the original, 0–100%.
+  - **Film grain** – add film grain. **Grain amount** sets how strong it is, 0–100%.
+  - **Vignette** – darken the edges and corners.
+  - **Polaroid frame** – a paper border; **Polaroid shape** picks a square crop or the
+    original aspect, and **Caption** prints the date, your own **Caption text**, both, or nothing.
+  - **Also save original** – also save the unedited photo.
 - **Hide during capture** – other players, own player, NPCs, projectiles, ground items,
   animated scenery (fires, torches, flags...) and spell/effect graphics. These are hidden
   for the single captured frame only.
