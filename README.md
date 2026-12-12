@@ -10,9 +10,9 @@ interface to RuneLite's screenshot folder. Works with the CPU renderer, GPU and 
 - **Camera flash** – a short white flash after each shot. Never appears in the image.
 - **Capture sound** – Click, Light flash, Crystal chime or Snap. Its volume is a share of your
   in-game master and sound effect volume, so muting either mutes it too.
-- **Preview card** � a small copy of each photo slides into the top-left corner for a few
+- **Preview card** – a small copy of each photo slides into the top-left corner for a few
   seconds. Never in the photo itself.
-- **Photo style** � filters (Sepia, Black & white, Vintage, Vivid) with adjustable strength,
+- **Photo style** – filters (Sepia, Black & white, Vintage, Vivid) with adjustable strength,
   an optional vignette, and a **Polaroid frame**: a square or uncropped print with a paper
   border and a caption (the date, your own text, or both). Optionally also save the unedited
   photo. Styling only changes the saved file, never the game view.
